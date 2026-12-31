@@ -33,3 +33,22 @@ git show 9130bd0:SKILL.md   # v2 14 神明
 # 目前 SKILL 路徑：
 git checkout <hash> -- skills/擲筊/SKILL.md
 ```
+
+## 目錄結構
+
+```
+bwa-bwei/
+├── skills/
+│   ├── 擲筊/          ← 眾神版
+│   │   └── SKILL.md
+│   └── 擲筊-通用/     ← 通用版
+│       └── SKILL.md
+├── scripts/
+│   └── install.sh
+├── docs/
+│   ├── DEITIES.md    ← 14 位神明職掌對照（眾神版）
+│   ├── USAGE.md      ← 使用範例
+│   └── CHANGELOG.md
+├── README.md
+└── README.zh-TW.md
+```
