@@ -56,7 +56,7 @@ If you need help in Taiwan, call 1925 (Ministry of Health and Welfare, free, 24 
 
 ## License
 
-This repository doesn't have a license yet. You can read the code, but please [ask first](https://github.com/ianlkl11234s/bwa-bwei/issues) if you want to reuse it.
+The code uses the [MIT License](LICENSE).
 
 ---
 

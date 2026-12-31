@@ -56,7 +56,7 @@ cp -r skills/擲筊-通用 ~/.claude/skills/     # 通用版
 
 ## 授權
 
-這個 repo 還沒有授權條款。你可以閱讀程式碼；想再利用，請先[開 issue 詢問](https://github.com/ianlkl11234s/bwa-bwei/issues)。
+程式碼採用 [MIT 授權](LICENSE)。
 
 ---
 
