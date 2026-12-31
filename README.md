@@ -1,112 +1,63 @@
-# ⛩️ bwa-bwei｜擲筊神諭 Claude Code Skills
+# bwa-bwei
 
-融合臺灣民間信仰與語意驗證器的 Claude Code Skill 套件。
-提問 → 召請神明 → 擲筊回應 + 隱藏心聲 + 民俗建議。
+**Ask Claude a question and get an answer by throwing divination blocks, the way people do in Taiwanese temples.**
 
-> **bwa-bwei** 取自閩南語「擲筊」的羅馬拼音。
+A skill is a set of instructions that Claude Code loads when you need it. With this one, Claude answers in the voice of a god: it gives one of three throws, says what the god is thinking and adds a piece of advice. The name is the Taiwanese word for the two wooden blocks and the act of throwing them. The skill talks in Traditional Chinese.
 
-## 兩個版本
+**English** · [繁體中文](README.zh-TW.md) · [Examples](docs/USAGE.md) (in Chinese) · [Report a problem](https://github.com/ianlkl11234s/bwa-bwei/issues)
 
-可擇一或並存安裝：
+## The three throws
 
-| 版本 | Skill 名 | 風格 |
-|------|---------|------|
-| 🏛️ **眾神版** | `擲筊` | 14 位神明依職掌分工（媽祖、文昌、月老、土地公、關公、濟公…），情境切換有戲劇感 |
-| 🧓 **通用版** | `擲筊-通用` | 單一通用神明（廟公伯伯口氣），簡潔親切中性 |
+| Throw | Meaning |
+|---|---|
+| 聖筊 (sheng-bei) | Yes |
+| 笑筊 (laughing) | The question is unclear, or you already know the answer |
+| 陰筊 (yin) | No |
 
-兩版本皆內建完整安全守則（生命安全偵測、拒絕傷害意圖、附專業建議等）。
+## Two versions
 
-## 特色
+| Skill | What you get |
+|---|---|
+| `擲筊` | 14 gods, each with their own field, such as Mazu for travel and Wenchang for exams. For a big question you can call a meeting of several gods. |
+| `擲筊-通用` | One unnamed god with 5 voices you can switch between: old and mysterious (default), Zen master, temple keeper, gentle and literary, and formal. |
 
-- **三種模式**：自動分派 ／ 指定神明（「我想問媽祖」）／ 眾神開會
-- **真實儀軌**：稟告 → 沉吟 → 擲筊 → 聖筊／笑筊／陰筊 + 民俗建議
-- **尊重禁忌**：一事一問、重大事三聖筊、陰筊後三日不再問
-
-## 範例（眾神版）
-
-> 「今晚要不要洗澡？我好累⋯」
-
-```
-⛩️ 福德正神 土地公 應聲
-⏳ 神明沉吟片刻…
-
-🟡 笑筊 ～
-
-（免講也知，你就是懶啦。神明看你三天沒洗了，
-是想逼隔壁鄰居搬走嗎？）
-
-— 神明曰：此問過於明顯，神明不予回應。去洗啦，水電費神明幫不了你。
-```
-
-更多範例見 [`docs/USAGE.md`](docs/USAGE.md)。
-
-## 安裝
+## Install
 
 ```bash
-git clone git@github.com:ianlkl11234s/bwa-bwei.git
+git clone https://github.com/ianlkl11234s/bwa-bwei.git
 cd bwa-bwei
-./scripts/install.sh       # 一鍵裝兩個版本
+./scripts/install.sh
 ```
 
-或單裝其中一版：
+The script copies both skills into `~/.claude/skills/`. To install only one:
 
 ```bash
-cp -r skills/擲筊 ~/.claude/skills/          # 只裝眾神版
-cp -r skills/擲筊-通用 ~/.claude/skills/     # 只裝通用版
+mkdir -p ~/.claude/skills
+cp -r skills/擲筊 ~/.claude/skills/          # 14 gods
+cp -r skills/擲筊-通用 ~/.claude/skills/     # one god, 5 voices
 ```
 
-## 使用
+Then say 「擲筊」 or 「問神明」 in Claude Code. In the 14-god version you can name a god, for example 「我想問媽祖」. To stop, say 「退駕」.
 
-| 觸發 | 範例 |
-|------|------|
-| 一般召請 | 「擲筊」「問神明」「筊杯」 |
-| 指定神明（眾神版） | 「我想問媽祖」「請文昌帝君應聲」 |
-| 眾神開會（眾神版） | 「請眾神開會」 |
+## How it works
 
-**退駕**：「退駕」「還俗」「結束擲筊」
+- **Safety comes before the role-play:** a model in character may keep playing when it should not. Both skills put the safety rules above all other rules: a message about self-harm stops the throwing, and a wish to hurt someone gets no throw. ([14 gods](skills/擲筊/SKILL.md), [one god](skills/擲筊-通用/SKILL.md))
+- **A fixed order for choosing a god:** one question can touch several fields. The [14-god skill](skills/擲筊/SKILL.md) gives Claude an ordered list to check, with a default god for everyday things. A god you name always wins.
+- **Questions that should not get an answer:** for lottery numbers or prices, the skill throws 笑筊 and says the gods do not predict. For questions about ritual practice, it does not throw at all.
+- **One voice at a time:** in the [one-god skill](skills/擲筊-通用/SKILL.md), a voice stays until you change it, and one reply must not mix two voices.
 
-## 目錄結構
+## Before you use it
 
-```
-bwa-bwei/
-├── skills/
-│   ├── 擲筊/          ← 眾神版
-│   │   └── SKILL.md
-│   └── 擲筊-通用/     ← 通用版
-│       └── SKILL.md
-├── scripts/
-│   └── install.sh
-├── docs/
-│   ├── DEITIES.md    ← 14 位神明職掌對照（眾神版）
-│   ├── USAGE.md      ← 使用範例
-│   └── CHANGELOG.md
-└── README.md
-```
+- **This is for fun.** The answers are not messages from any god. The throw is not random either: Claude picks it from its own reading of your question.
+- **It is not medical, legal or financial advice.** For those questions the skill is told to remind you to see a professional.
+- **The skill is told to stop** when someone talks about self-harm, and to give Taiwan's help lines. It is also told to refuse questions about hurting others.
 
-## 文件
-
-- [`skills/擲筊/SKILL.md`](skills/擲筊/SKILL.md) — 眾神版完整規則
-- [`skills/擲筊-通用/SKILL.md`](skills/擲筊-通用/SKILL.md) — 通用版完整規則
-- [`docs/DEITIES.md`](docs/DEITIES.md) — 14 位神明職掌對照
-- [`docs/USAGE.md`](docs/USAGE.md) — 使用範例彙整
-- [`docs/CHANGELOG.md`](docs/CHANGELOG.md) — 版本歷史
-
-## 文化尊重
-
-本 Skill 為民俗文化的趣味實踐，內建多項安全守則（低潮偵測、拒絕傷害意圖、附專業建議、避免儀式擬仿等），詳見各 SKILL.md 的「安全與文化守則」章節。
-
-擲筊結果為 Claude AI 基於語意分析的擬真回應，**非真實神明聖示**，請作為第二意見參考。
-
-### 若您需要幫助
-
-- 衛福部安心專線：**1925**（24 小時免費）
-- 張老師：**1980**
-- 生命線：**1995**
+If you need help in Taiwan, call 1925 (Ministry of Health and Welfare, free, 24 hours), 1980 (Teacher Chang) or 1995 (Lifeline).
 
 ## License
 
-MIT
+The code uses the [MIT License](LICENSE).
 
 ---
 
-**⛩️ 香爐已燃，三炷清香，請施主入內問事。**
+A personal project by Migu. Say hello on [Threads](https://www.threads.com/@ianlkl1314).
