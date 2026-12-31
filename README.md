@@ -39,6 +39,13 @@ cp -r skills/擲筊-通用 ~/.claude/skills/     # one god, 5 voices
 
 Then say 「擲筊」 or 「問神明」 in Claude Code. In the 14-god version you can name a god, for example 「我想問媽祖」. To stop, say 「退駕」.
 
+## How it works
+
+- **Safety comes before the role-play:** a model in character may keep playing when it should not. Both skills put the safety rules above all other rules: a message about self-harm stops the throwing, and a wish to hurt someone gets no throw. ([14 gods](skills/擲筊/SKILL.md), [one god](skills/擲筊-通用/SKILL.md))
+- **A fixed order for choosing a god:** one question can touch several fields. The [14-god skill](skills/擲筊/SKILL.md) gives Claude an ordered list to check, with a default god for everyday things. A god you name always wins.
+- **Questions that should not get an answer:** for lottery numbers or prices, the skill throws 笑筊 and says the gods do not predict. For questions about ritual practice, it does not throw at all.
+- **One voice at a time:** in the [one-god skill](skills/擲筊-通用/SKILL.md), a voice stays until you change it, and one reply must not mix two voices.
+
 ## Before you use it
 
 - **This is for fun.** The answers are not messages from any god. The throw is not random either: Claude picks it from its own reading of your question.
